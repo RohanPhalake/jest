@@ -134,9 +134,9 @@ export const stringify = (
   // The initial width keeps huge values bounded. Widen while the message
   // is still short, so truncation only happens when it would be too long.
   let width = maxWidth;
-  while (result.includes('…') && result.length < MAX_LENGTH) {
+  while (result.length < MAX_LENGTH && result.includes('…')) {
     const wider = format(width * 2);
-    if (wider.length >= MAX_LENGTH || wider === result) {
+    if (wider === result || wider.length >= MAX_LENGTH) {
       break;
     }
     width *= 2;
